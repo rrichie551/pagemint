@@ -1,0 +1,12 @@
+process.env.DATABASE_URL = "pglite://memory";
+process.env.AI_PROVIDER = "mock";
+process.env.AUTH_SECRET = "unit-test-secret-0123456789-0123456789";
+process.env.STRIPE_SECRET_KEY = "sk_test_unit_dummy";
+process.env.STRIPE_WEBHOOK_SECRET = "whsec_unit_test_secret";
+process.env.STRIPE_PRICE_STARTER_MONTHLY = "price_starter_m";
+process.env.STRIPE_PRICE_STARTER_YEARLY = "price_starter_y";
+process.env.STRIPE_PRICE_PRO_MONTHLY = "price_pro_m";
+process.env.STRIPE_PRICE_PRO_YEARLY = "price_pro_y";
+process.env.STRIPE_PRICE_LIFETIME = "price_lifetime";
+process.env.STRIPE_PRICE_CREDITS_30 = "price_c30";
+process.env.STRIPE_PRICE_CREDITS_100 = "price_c100";
