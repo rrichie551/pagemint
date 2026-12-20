@@ -62,8 +62,8 @@ export function NewEbookForm({ maxChapters, credits }: { maxChapters: number; cr
       </div>
 
       <fieldset className="card p-5 sm:p-6">
-        <legend className="label px-1 text-base">Format</legend>
-        <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <legend className="label float-left w-full text-base">Format</legend>
+        <div className="clear-both grid grid-cols-1 gap-3 pt-2 sm:grid-cols-2 lg:grid-cols-3">
           {KINDS.map((k) => (
             <label key={k.id} className={`flex cursor-pointer flex-col rounded-xl p-4 ring-1 transition ${kind === k.id ? "bg-mint-50 ring-2 ring-mint-500" : "ring-black/10 hover:bg-black/[0.02]"}`}>
               <input type="radio" name="kind" value={k.id} checked={kind === k.id} onChange={() => setKind(k.id)} className="sr-only" />

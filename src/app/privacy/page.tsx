@@ -10,7 +10,7 @@ export default function Privacy() {
     <>
       <SiteHeader />
       <main className="container-x prose-book max-w-3xl pt-14">
-        <h1 className="font-display text-4xl font-bold">Privacy Policy</h1>
+        <h1 className="display text-4xl">Privacy Policy</h1>
         <p>Last updated: {process.env.NEXT_PUBLIC_LEGAL_UPDATED ?? "[date]"}</p>
         <h3>What we collect</h3>
         <ul>

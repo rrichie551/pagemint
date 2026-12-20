@@ -59,12 +59,12 @@ export function PricingTable({ loggedIn, currentPlan, lifetimeSeatsLeft, lifetim
         {plans.map((p) => {
           const isCurrent = currentPlan === p.id;
           return (
-            <div key={p.id} className={`card relative flex flex-col p-6 ${"highlight" in p && p.highlight ? "ring-2 ring-mint-500" : ""}`}>
-              {"highlight" in p && p.highlight && <span className="absolute -top-3 left-6 rounded-full bg-mint-600 px-3 py-1 text-xs font-semibold text-white">Most popular</span>}
+            <div key={p.id} className={`card relative flex flex-col p-6 ${"highlight" in p && p.highlight ? "ring-2 ring-ink/80" : ""}`}>
+              {"highlight" in p && p.highlight && <span className="absolute -top-3 left-6 rounded-full bg-ink px-3 py-1 text-xs font-medium text-white">Most popular</span>}
               <h3 className="text-lg font-semibold">{p.name}</h3>
               <p className="mt-1 text-sm text-ink-soft">{p.blurb}</p>
               <p className="mt-5 flex items-baseline gap-1">
-                <span className="font-display text-4xl font-bold">{p.price}</span>
+                <span className="display text-4xl">{p.price}</span>
                 <span className="text-sm text-ink-soft">{p.per}</span>
                 {"note" in p && p.note && <span className="ml-2 rounded-full bg-mint-100 px-2 py-0.5 text-xs font-semibold text-mint-800">{p.note}</span>}
               </p>
@@ -94,20 +94,20 @@ export function PricingTable({ loggedIn, currentPlan, lifetimeSeatsLeft, lifetim
       </div>
 
       {lifetimeSeatsLeft > 0 && currentPlan !== "lifetime" && (
-        <div className="card mt-8 flex flex-col items-start gap-5 bg-mint-950 p-6 text-white ring-0 sm:p-8 md:flex-row md:items-center">
+        <div className="card-dark mt-8 flex flex-col items-start gap-5 p-6 sm:p-8 md:flex-row md:items-center">
           <div className="flex-1">
-            <p className="text-xs font-semibold uppercase tracking-widest text-mint-300">Founding member deal</p>
-            <h3 className="mt-1 font-display text-2xl font-bold">Pay once, get 60 credits every month, for life</h3>
+            <p className="text-xs font-medium uppercase tracking-[0.16em] text-mint-300">Founding member deal</p>
+            <h3 className="mt-1 display text-2xl">Pay once, get 60 credits every month, for life</h3>
             <p className="mt-2 text-sm text-mint-100/85">
               $129 one time. Starter features forever. Only {lifetimeSeatsTotal} seats, then it&apos;s gone: {lifetimeSeatsLeft} left.
             </p>
           </div>
           {loggedIn ? (
-            <button type="button" className="btn btn-primary w-full md:w-auto" disabled={!!busy} onClick={() => start("lifetime")}>
+            <button type="button" className="btn w-full bg-white text-ink hover:bg-mint-50 md:w-auto" disabled={!!busy} onClick={() => start("lifetime")}>
               {busy === "lifetime" ? "Opening checkout…" : "Get lifetime access"}
             </button>
           ) : (
-            <Link href="/signup?plan=lifetime" className="btn btn-primary w-full md:w-auto">Get lifetime access</Link>
+            <Link href="/signup?plan=lifetime" className="btn w-full bg-white text-ink hover:bg-mint-50 md:w-auto">Get lifetime access</Link>
           )}
         </div>
       )}

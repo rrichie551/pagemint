@@ -68,7 +68,7 @@ export function TryOutline() {
           <div className="flex flex-col items-center gap-6 bg-mint-50 p-6 sm:flex-row">
             <BookMockup title={outline.title} subtitle={outline.subtitle} label={KIND_LABEL[kind]} className="w-32 shrink-0 text-[9px]" />
             <div className="min-w-0 text-center sm:text-left">
-              <h2 className="break-words font-display text-2xl font-bold">{outline.title}</h2>
+              <h2 className="break-words display text-2xl">{outline.title}</h2>
               <p className="mt-1 text-ink-soft">{outline.subtitle}</p>
             </div>
           </div>

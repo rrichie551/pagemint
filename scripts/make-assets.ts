@@ -156,7 +156,7 @@ async function main() {
     await apage.goto(`file://${file}`);
     await apage.waitForTimeout(400);
     const dest = path.join(t.public ? PUB : OUT, `${t.name}.png`);
-    await apage.screenshot({ path: dest });
+    await apage.screenshot({ path: dest, omitBackground: !!t.transparent });
     if (t.public && t.alsoMarketing) fs.copyFileSync(dest, path.join(OUT, `${t.name}.png`));
     console.log("wrote", path.relative(ROOT, dest));
   }

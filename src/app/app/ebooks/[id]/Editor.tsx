@@ -179,7 +179,7 @@ export function Editor({ initialEbook, initialChapters, initialCredits, plan }: 
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">
           <Link href="/app" className="text-sm text-ink-soft hover:text-ink">← My ebooks</Link>
-          <h1 className="mt-1 break-words font-display text-2xl font-bold sm:text-3xl" data-testid="ebook-title">{ebook.title}</h1>
+          <h1 className="mt-1 break-words display text-2xl sm:text-3xl" data-testid="ebook-title">{ebook.title}</h1>
           <p className="mt-1 text-ink-soft">{ebook.subtitle}</p>
         </div>
         <div className="flex shrink-0 items-center gap-2 text-sm">
@@ -283,8 +283,8 @@ export function Editor({ initialEbook, initialChapters, initialCredits, plan }: 
             <article key={c.id} className="card overflow-hidden" data-testid="chapter-card">
               <header className="flex flex-col gap-3 border-b border-black/5 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
                 <div className="min-w-0">
-                  <p className="text-xs font-semibold uppercase tracking-widest text-mint-700">Chapter {c.position + 1}</p>
-                  <h2 className="break-words font-display text-xl font-semibold">{c.title}</h2>
+                  <p className="eyebrow">Chapter {c.position + 1}</p>
+                  <h2 className="break-words display text-xl">{c.title}</h2>
                 </div>
                 <div className="flex shrink-0 flex-wrap gap-2">
                   {c.status === "done" && editing !== c.position && (
@@ -336,8 +336,8 @@ export function Editor({ initialEbook, initialChapters, initialCredits, plan }: 
         <section className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_320px]" aria-label="Design and download">
           <div className="space-y-6">
             <fieldset className="card p-5 sm:p-6">
-              <legend className="label px-1 text-base">Theme</legend>
-              <div className="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <legend className="label float-left w-full text-base">Theme</legend>
+              <div className="clear-both grid grid-cols-2 gap-3 pt-2 sm:grid-cols-4">
                 {THEMES.map((t) => {
                   const locked = !t.free && !plan.allThemes;
                   return (
@@ -424,17 +424,24 @@ export function Editor({ initialEbook, initialChapters, initialCredits, plan }: 
       )}
 
       {outOfCredits && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-4 sm:items-center" role="dialog" aria-modal="true" aria-labelledby="credits-title">
-          <div className="card w-full max-w-md p-6">
-            <h2 id="credits-title" className="font-display text-2xl font-bold">You&apos;re out of credits</h2>
-            <p className="mt-2 text-ink-soft">Your work is saved. Pick up where you left off with more credits.</p>
+        <div
+          className="fixed inset-0 z-50 flex items-end justify-center bg-ink/30 p-4 backdrop-blur-[2px] sm:items-center"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="credits-title"
+          onClick={(e) => e.target === e.currentTarget && setOutOfCredits(false)}
+          onKeyDown={(e) => e.key === "Escape" && setOutOfCredits(false)}
+        >
+          <div className="card w-full max-w-md bg-white p-6 shadow-2xl">
+            <h2 id="credits-title" className="display text-2xl">You&apos;re out of credits</h2>
+            <p className="mt-2 text-ink-soft">Everything you&apos;ve written is saved, and you can still edit and download it. To write more chapters, pick whichever suits you:</p>
             <ul className="mt-5 space-y-2 text-sm">
               <li className="rounded-xl bg-mint-50 p-3"><b>Starter, $19 a month:</b> 60 credits every month, all themes, no branding.</li>
               <li className="rounded-xl bg-black/[0.03] p-3"><b>30-credit top-up, $9:</b> one time, never expires.</li>
             </ul>
             <div className="mt-6 flex flex-col gap-2 sm:flex-row">
               <Link href="/app/billing" className="btn btn-primary flex-1">See options</Link>
-              <button type="button" className="btn btn-ghost" onClick={() => setOutOfCredits(false)}>Not now</button>
+              <button type="button" className="btn btn-ghost" autoFocus onClick={() => setOutOfCredits(false)}>Not now</button>
             </div>
           </div>
         </div>

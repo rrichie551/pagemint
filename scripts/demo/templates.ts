@@ -1,7 +1,7 @@
 type Assets = Record<string, string>;
-export type Template = { name: string; width: number; height: number; html: string; public?: boolean; alsoMarketing?: boolean };
+export type Template = { name: string; width: number; height: number; html: string; public?: boolean; alsoMarketing?: boolean; transparent?: boolean };
 
-const C = { ink: "#0d1f1b", mint: "#078c66", mint4: "#34c997", mint1: "#d2f8e8", mint0: "#edfdf6", deep: "#05281f", deep2: "#0c483a", cream: "#fbfaf6" };
+const C = { ink: "#0d1f1b", mint: "#078c66", mint4: "#34c997", mint1: "#d2f8e8", mint0: "#edfdf6", deep: "#05281f", deep2: "#0c483a", cream: "#f7f5f0" };
 
 const LOGO = `<svg viewBox="0 0 64 64" width="100%" height="100%"><rect width="64" height="64" rx="16" fill="#078c66"/><path d="M18 16h20a8 8 0 0 1 8 8v24H26a8 8 0 0 1-8-8V16z" fill="#ecfdf5"/><path d="M26 48a8 8 0 0 1-8-8V16" fill="none" stroke="#05281f" stroke-width="3" stroke-linecap="round"/><path d="M30 26c6-6 12-3 12-3s1 7-6 11c-3 2-6 1-6 1s-2-5 0-9z" fill="#12ad7e"/><path d="M30 35l7-8" stroke="#ecfdf5" stroke-width="2" stroke-linecap="round"/></svg>`;
 
@@ -58,9 +58,10 @@ export function templates(a: Assets): Template[] {
       height: 1040,
       public: true,
       alsoMarketing: true,
+      transparent: true,
       html: page(a, 1600, 1040, `
         <div style="position:absolute;left:40px;top:40px;width:1300px">${browser(a.editorWrite, "pagemint.app/app/ebooks")}</div>
-        <div class="phone" style="position:absolute;right:40px;bottom:30px;width:330px">${`<img src="${a.mobileWrite}">`}</div>`),
+        <div class="phone" style="position:absolute;right:40px;bottom:30px;width:330px">${`<img src="${a.mobileWrite}">`}</div>`, "transparent"),
     },
     {
       name: "pin-lead-magnet",
@@ -207,7 +208,7 @@ export function templates(a: Assets): Template[] {
         </div>
         <div class="phone" style="position:absolute;left:280px;top:560px;width:520px"><img src="${a.mobileWrite}"></div>
         <div style="position:absolute;left:0;right:0;bottom:70px;text-align:center">
-          <p class="pill" style="background:${C.mint};color:#fff;font-size:36px;padding:.5em 1.4em">Start free at pagemint</p>
+          <p class="pill" style="background:${C.mint};color:#fff;font-size:36px;padding:.5em 1.4em">Start free with Pagemint</p>
         </div>`),
     },
     {

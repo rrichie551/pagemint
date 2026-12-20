@@ -3,8 +3,8 @@
 @theme {
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-display: "Fraunces", ui-serif, Georgia, serif;
-  --color-ink: #0d1f1b;
-  --color-ink-soft: #3f524d;
+  --color-ink: #10201c;
+  --color-ink-soft: #4d5c58;
   --color-mint-50: #edfdf6;
   --color-mint-100: #d2f8e8;
   --color-mint-200: #a7efd3;
@@ -16,7 +16,9 @@
   --color-mint-800: #0b5845;
   --color-mint-900: #0c483a;
   --color-mint-950: #05281f;
-  --color-cream: #fbfaf6;
+  --color-cream: #f7f5f0;
+  --color-paper: #fdfcf9;
+  --color-line: rgba(16, 32, 28, 0.09);
 }
 
 html {
@@ -27,44 +29,58 @@ body {
   background: var(--color-cream);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
+::selection { background: var(--color-mint-200); }
 
-.btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint-600 disabled:cursor-not-allowed disabled:opacity-60;
-  min-height: 44px;
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-medium tracking-[-0.005em] transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint-600 disabled:cursor-not-allowed disabled:opacity-50;
+    min-height: 44px;
+  }
+  .btn-primary { @apply bg-ink text-white shadow-[0_1px_0_rgba(255,255,255,0.12)_inset,0_6px_16px_-8px_rgba(16,32,28,0.6)] hover:-translate-y-px hover:bg-black; }
+  .btn-dark { @apply bg-ink text-white hover:bg-black; }
+  .btn-accent { @apply bg-mint-600 text-white hover:bg-mint-700; }
+  .btn-ghost { @apply bg-paper text-ink ring-1 ring-line hover:bg-white hover:ring-black/15; }
+  .input {
+    @apply w-full rounded-xl border border-line bg-paper px-4 py-3 text-base text-ink transition placeholder:text-ink-soft/55 focus:border-mint-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-mint-200/50;
+  }
+  .label { @apply mb-1.5 block text-sm font-medium text-ink; }
+  .card { @apply rounded-[20px] bg-paper ring-1 ring-line shadow-[0_1px_2px_rgba(16,32,28,0.03)]; }
+  .card-dark { @apply rounded-[20px] bg-mint-950 text-white; }
+  .eyebrow { @apply text-xs font-medium uppercase tracking-[0.16em] text-mint-700; }
+  .container-x { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .display { @apply font-display font-semibold tracking-[-0.02em]; }
 }
-.btn-primary { @apply bg-mint-600 text-white shadow-sm hover:bg-mint-700; }
-.btn-dark { @apply bg-ink text-white hover:bg-black; }
-.btn-ghost { @apply bg-white text-ink ring-1 ring-black/10 hover:bg-mint-50; }
-.input {
-  @apply w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-base text-ink placeholder:text-ink-soft/60 focus:border-mint-500 focus:outline-none focus:ring-4 focus:ring-mint-200/60;
-}
-.label { @apply mb-1.5 block text-sm font-medium text-ink; }
-.card { @apply rounded-2xl bg-white ring-1 ring-black/5 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_-12px_rgba(13,31,27,0.15)]; }
-.container-x { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
 
 /* Ebook preview typography */
-.prose-book { @apply text-[1.02rem] leading-relaxed text-ink; overflow-wrap: anywhere; }
-.prose-book h3 { @apply mt-7 mb-2 font-display text-xl font-semibold; }
+.prose-book { @apply text-[1.02rem] leading-[1.75] text-ink; overflow-wrap: anywhere; }
+.prose-book h3 { @apply mt-8 mb-2 font-display text-xl font-semibold tracking-[-0.01em]; }
 .prose-book h4, .prose-book h5 { @apply mt-5 mb-1.5 font-semibold; }
 .prose-book p { @apply my-3; }
-.prose-book ul { @apply my-3 list-disc pl-6; }
-.prose-book ol { @apply my-3 list-decimal pl-6; }
+.prose-book ul { @apply my-3 list-disc pl-6 marker:text-mint-500; }
+.prose-book ol { @apply my-3 list-decimal pl-6 marker:text-mint-600; }
 .prose-book li { @apply my-1; }
 .prose-book ul.checklist { @apply list-none pl-1; }
 .prose-book ul.checklist li { @apply flex gap-2.5; }
-.prose-book .box { @apply mt-1 inline-block h-4 w-4 shrink-0 rounded border-2 border-mint-500; }
-.prose-book .callout { @apply my-5 rounded-xl border-l-4 border-mint-500 bg-mint-50 px-4 py-3; }
+.prose-book .box { @apply mt-1.5 inline-block h-4 w-4 shrink-0 rounded-[4px] border-[1.5px] border-mint-500; }
+.prose-book .callout { @apply my-6 rounded-2xl bg-mint-50 px-5 py-4 ring-1 ring-mint-100; }
 .prose-book code { @apply rounded bg-black/5 px-1 text-[0.92em]; }
-.prose-book hr { @apply my-6 border-mint-200; }
+.prose-book hr { @apply my-8 border-line; }
 
-/* 3D book mockup */
-.book3d { perspective: 1400px; }
-.book3d .book { transform: rotateY(-24deg) rotateX(4deg); transform-style: preserve-3d; transition: transform 0.5s ease; }
-.book3d:hover .book { transform: rotateY(-14deg) rotateX(2deg); }
-.book3d .spine { position: absolute; top: 0; left: 0; width: 22px; height: 100%; transform: rotateY(-90deg) translateZ(11px) translateX(-11px); transform-origin: left; filter: brightness(0.7); }
+/* Book cover mockup */
+.book3d { perspective: 1600px; }
+.book3d .book { transform: rotateY(-12deg) rotateX(2deg); transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.book3d:hover .book { transform: rotateY(-6deg) rotateX(1deg); }
+
+/* Quiet entrance */
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.rise-2 { animation-delay: 0.08s; }
+.rise-3 { animation-delay: 0.16s; }
+.rise-4 { animation-delay: 0.24s; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

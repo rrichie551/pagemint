@@ -20,7 +20,7 @@ export default async function PricingPage() {
     <>
       <SiteHeader />
       <main className="container-x pt-14">
-        <h1 className="text-center font-display text-4xl font-bold sm:text-5xl">Pricing</h1>
+        <h1 className="text-center display text-4xl sm:text-5xl">Pricing</h1>
         <p className="mx-auto mb-10 mt-3 max-w-xl text-center text-ink-soft">Start free with credits for a short ebook. Upgrade to write more and remove the branding.</p>
         <PricingTable loggedIn={false} lifetimeSeatsLeft={seats} lifetimeSeatsTotal={lifetimeSeats()} />
       </main>

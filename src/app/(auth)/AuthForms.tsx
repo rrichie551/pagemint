@@ -53,7 +53,7 @@ export function SignupForm() {
 
   return (
     <div>
-      <h1 className="font-display text-3xl font-bold">Create your free account</h1>
+      <h1 className="display text-3xl">Create your free account</h1>
       <p className="mt-2 text-ink-soft">{idea ? "Your idea is saved. Sign up to see the outline." : "Get free credits to write your first ebook."}</p>
       {idea && <p className="mt-4 rounded-xl bg-mint-50 px-4 py-3 text-sm text-mint-900 ring-1 ring-mint-200">“{idea.slice(0, 160)}”</p>}
       <form onSubmit={submit} className="mt-6 space-y-4">
@@ -105,7 +105,7 @@ export function LoginForm() {
   }
   return (
     <div>
-      <h1 className="font-display text-3xl font-bold">Welcome back</h1>
+      <h1 className="display text-3xl">Welcome back</h1>
       <p className="mt-2 text-ink-soft">Log in to keep writing.</p>
       <form onSubmit={submit} className="mt-6 space-y-4">
         <div>
@@ -149,7 +149,7 @@ export function ForgotForm() {
   }
   return (
     <div>
-      <h1 className="font-display text-3xl font-bold">Reset your password</h1>
+      <h1 className="display text-3xl">Reset your password</h1>
       {sent ? (
         <p className="mt-4 rounded-xl bg-mint-50 px-4 py-3 text-mint-900" role="status">If that email has an account, a reset link is on its way. It works for one hour.</p>
       ) : (
@@ -188,7 +188,7 @@ export function ResetForm() {
   }
   return (
     <div>
-      <h1 className="font-display text-3xl font-bold">Choose a new password</h1>
+      <h1 className="display text-3xl">Choose a new password</h1>
       <form onSubmit={submit} className="mt-6 space-y-4">
         <div>
           <label className="label" htmlFor="password">New password</label>

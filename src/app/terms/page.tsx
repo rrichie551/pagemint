@@ -10,7 +10,7 @@ export default function Terms() {
     <>
       <SiteHeader />
       <main className="container-x prose-book max-w-3xl pt-14">
-        <h1 className="font-display text-4xl font-bold">Terms of Service</h1>
+        <h1 className="display text-4xl">Terms of Service</h1>
         <p>Last updated: {process.env.NEXT_PUBLIC_LEGAL_UPDATED ?? "[date]"}</p>
         <p>These terms govern your use of Pagemint, operated by {process.env.NEXT_PUBLIC_COMPANY_NAME ?? "[Company name, LLC]"} (&quot;we&quot;). By creating an account you agree to them.</p>
         <h3>Your content</h3>

@@ -14,7 +14,7 @@ export function LogoMark({ className = "h-8 w-8" }: { className?: string }) {
 
 export function Logo({ href = "/", light = false }: { href?: string; light?: boolean }) {
   return (
-    <Link href={href} className={`flex items-center gap-2 font-display text-xl font-bold tracking-tight ${light ? "text-white" : "text-ink"}`}>
+    <Link href={href} className={`flex items-center gap-2 display text-xl  tracking-tight ${light ? "text-white" : "text-ink"}`}>
       <LogoMark />
       <span>Pagemint</span>
     </Link>

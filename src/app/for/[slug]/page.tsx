@@ -32,14 +32,15 @@ export default async function UseCasePage({ params }: Props) {
     <>
       <SiteHeader />
       <main>
-        <section className="bg-mint-950 text-white">
-          <div className="container-x grid grid-cols-1 items-center gap-10 py-14 sm:py-20 lg:grid-cols-[1.2fr_0.8fr]">
+        <section className="relative overflow-hidden">
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-[600px] bg-[radial-gradient(60%_55%_at_30%_0%,var(--color-mint-100),transparent)] opacity-70" aria-hidden="true" />
+          <div className="container-x relative grid grid-cols-1 items-center gap-12 py-16 sm:py-24 lg:grid-cols-[1.2fr_0.8fr]">
             <div>
-              <p className="text-sm font-semibold uppercase tracking-widest text-mint-300">{u.eyebrow}</p>
-              <h1 className="mt-3 font-display text-4xl font-bold leading-tight sm:text-5xl">{u.h1}</h1>
-              <p className="mt-5 max-w-xl text-lg text-mint-100/90">{u.sub}</p>
+              <p className="eyebrow">{u.eyebrow}</p>
+              <h1 className="display mt-4 text-[2.4rem] leading-[1.05] sm:text-[3.4rem]">{u.h1}</h1>
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft">{u.sub}</p>
               <div className="mt-8 max-w-2xl">
-                <IdeaStarter dark examples={u.ideas} kind={u.kind} pageSize={u.pageSize} placeholder={`e.g. ${u.ideas[0]}`} />
+                <IdeaStarter examples={u.ideas} kind={u.kind} pageSize={u.pageSize} placeholder={`e.g. ${u.ideas[0]}`} />
               </div>
             </div>
             <div className="mx-auto w-48 sm:w-56">
@@ -48,8 +49,8 @@ export default async function UseCasePage({ params }: Props) {
           </div>
         </section>
 
-        <section className="container-x mt-20" aria-labelledby="pains">
-          <h2 id="pains" className="font-display text-3xl font-bold">Sound familiar?</h2>
+        <section className="container-x mt-24 sm:mt-32" aria-labelledby="pains">
+          <h2 id="pains" className="display text-3xl">Sound familiar?</h2>
           <ul className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
             {u.pains.map((p) => (
               <li key={p} className="card p-6 text-ink-soft">{p}</li>
@@ -57,12 +58,12 @@ export default async function UseCasePage({ params }: Props) {
           </ul>
         </section>
 
-        <section className="container-x mt-20" aria-labelledby="steps">
-          <h2 id="steps" className="font-display text-3xl font-bold">How {u.label.toLowerCase()} use Pagemint</h2>
+        <section className="container-x mt-24 sm:mt-32" aria-labelledby="steps">
+          <h2 id="steps" className="display text-3xl">How {u.label.toLowerCase()} use Pagemint</h2>
           <ol className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
             {u.steps.map((s, i) => (
               <li key={s.title} className="card p-6">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-mint-100 font-bold text-mint-800">{i + 1}</span>
+                <span className="display text-sm text-mint-700">0{i + 1}</span>
                 <h3 className="mt-4 text-lg font-semibold">{s.title}</h3>
                 <p className="mt-2 text-ink-soft">{s.text}</p>
               </li>
@@ -73,13 +74,13 @@ export default async function UseCasePage({ params }: Props) {
           </div>
         </section>
 
-        <section className="container-x mt-20" aria-labelledby="ideas">
-          <h2 id="ideas" className="font-display text-3xl font-bold">Ideas to start with</h2>
+        <section className="container-x mt-24 sm:mt-32" aria-labelledby="ideas">
+          <h2 id="ideas" className="display text-3xl">Ideas to start with</h2>
           <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
             {u.ideas.map((idea) => (
               <Link key={idea} href={`/signup?idea=${encodeURIComponent(idea)}&kind=${u.kind}${u.pageSize ? `&pageSize=${u.pageSize}` : ""}`} className="card block p-5 hover:bg-mint-50">
                 <p className="font-medium">{idea}</p>
-                <p className="mt-2 text-sm font-semibold text-mint-700">Make this one →</p>
+                <p className="mt-2 text-sm font-medium text-mint-700">Make this one →</p>
               </Link>
             ))}
           </div>

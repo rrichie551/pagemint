@@ -5,8 +5,8 @@ export function Faq({ items, title = "Questions, answered" }: { items: { q: stri
     mainEntity: items.map((i) => ({ "@type": "Question", name: i.q, acceptedAnswer: { "@type": "Answer", text: i.a } })),
   };
   return (
-    <section className="container-x mt-24" aria-labelledby="faq-title">
-      <h2 id="faq-title" className="text-center font-display text-3xl font-bold sm:text-4xl">{title}</h2>
+    <section className="container-x mt-28 sm:mt-36" aria-labelledby="faq-title">
+      <h2 id="faq-title" className="text-center display text-3xl leading-tight sm:text-[2.6rem]">{title}</h2>
       <div className="mx-auto mt-10 max-w-3xl divide-y divide-black/10 card">
         {items.map((i) => (
           <details key={i.q} className="group px-5 py-4 sm:px-6">

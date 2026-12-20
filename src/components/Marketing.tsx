@@ -9,14 +9,14 @@ export function HowItWorks() {
     { n: "3", title: "Write, edit, download", text: "Each chapter is written for you. Edit anything, pick a theme, add your call to action, and download a polished PDF." },
   ];
   return (
-    <section id="how" className="container-x mt-24 scroll-mt-24" aria-labelledby="how-title">
-      <p className="text-center text-sm font-semibold uppercase tracking-widest text-mint-700">How it works</p>
-      <h2 id="how-title" className="mt-2 text-center font-display text-3xl font-bold sm:text-4xl">From idea to finished PDF in three steps</h2>
+    <section id="how" className="container-x mt-28 sm:mt-36 scroll-mt-24" aria-labelledby="how-title">
+      <p className="text-center eyebrow">How it works</p>
+      <h2 id="how-title" className="mt-2 text-center display text-3xl leading-tight sm:text-[2.6rem]">From idea to finished PDF in three steps</h2>
       <ol className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
         {steps.map((s) => (
           <li key={s.n} className="card p-6">
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-mint-100 font-display text-lg font-bold text-mint-800">{s.n}</span>
-            <h3 className="mt-4 text-lg font-semibold">{s.title}</h3>
+            <span className="display text-sm text-mint-700">0{s.n}</span>
+            <h3 className="mt-3 text-lg font-semibold">{s.title}</h3>
             <p className="mt-2 text-ink-soft">{s.text}</p>
           </li>
         ))}
@@ -35,13 +35,12 @@ export function Features() {
     ["Yours to keep", "Use it, sell it, give it away. Export PDF or Markdown to edit anywhere."],
   ];
   return (
-    <section className="container-x mt-24" aria-labelledby="features-title">
-      <h2 id="features-title" className="text-center font-display text-3xl font-bold sm:text-4xl">Everything between the idea and the download</h2>
+    <section className="container-x mt-28 sm:mt-36" aria-labelledby="features-title">
+      <h2 id="features-title" className="text-center display text-3xl leading-tight sm:text-[2.6rem]">Everything between the idea and the download</h2>
       <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {items.map(([t, d]) => (
           <div key={t} className="card p-6">
-            <div className="h-1.5 w-10 rounded bg-mint-400" />
-            <h3 className="mt-4 text-lg font-semibold">{t}</h3>
+            <h3 className="text-lg font-semibold">{t}</h3>
             <p className="mt-2 text-ink-soft">{d}</p>
           </div>
         ))}
@@ -62,8 +61,8 @@ const COVERS: Record<string, { title: string; sub: string; theme: string; label:
 
 export function UseCaseGrid() {
   return (
-    <section id="examples" className="container-x mt-24 scroll-mt-24" aria-labelledby="uc-title">
-      <h2 id="uc-title" className="text-center font-display text-3xl font-bold sm:text-4xl">Made for the way you work</h2>
+    <section id="examples" className="container-x mt-28 sm:mt-36 scroll-mt-24" aria-labelledby="uc-title">
+      <h2 id="uc-title" className="text-center display text-3xl leading-tight sm:text-[2.6rem]">Made for the way you work</h2>
       <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {USE_CASES.slice(0, 6).map((u) => {
           const c = COVERS[u.slug];
@@ -91,8 +90,8 @@ export function Compare() {
     ["Contents page and page numbers", "By hand", "Automatic"],
   ];
   return (
-    <section className="container-x mt-24" aria-labelledby="compare-title">
-      <h2 id="compare-title" className="text-center font-display text-3xl font-bold sm:text-4xl">Skip the week of chatbots and design tools</h2>
+    <section className="container-x mt-28 sm:mt-36" aria-labelledby="compare-title">
+      <h2 id="compare-title" className="text-center display text-3xl leading-tight sm:text-[2.6rem]">Skip the week of chatbots and design tools</h2>
       <div className="card mx-auto mt-10 max-w-3xl overflow-hidden">
         <table className="w-full text-left text-sm sm:text-base">
           <thead className="bg-mint-50">
@@ -120,13 +119,11 @@ export function Compare() {
 
 export function FinalCta() {
   return (
-    <section className="container-x mt-24">
-      <div className="relative overflow-hidden rounded-3xl bg-mint-900 px-6 py-14 text-center text-white sm:px-12">
-        <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-mint-500/30" aria-hidden="true" />
-        <div className="absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-mint-400/20" aria-hidden="true" />
-        <h2 className="relative font-display text-3xl font-bold sm:text-4xl">Your next ebook is one sentence away</h2>
-        <p className="relative mx-auto mt-3 max-w-xl text-mint-100/90">Start free, see the outline in seconds, and download your first PDF today.</p>
-        <Link href="/signup" className="btn btn-primary relative mt-8 bg-white text-mint-900 hover:bg-mint-50">Create my first ebook</Link>
+    <section className="container-x mt-28 sm:mt-36">
+      <div className="card-dark px-6 py-16 text-center sm:px-12 sm:py-20">
+        <h2 className="display text-3xl leading-tight sm:text-[2.6rem]">Your next ebook is one sentence away</h2>
+        <p className="mx-auto mt-4 max-w-xl text-mint-100/80">Start free, see the outline in seconds, and download your first PDF today.</p>
+        <Link href="/try" className="btn mt-9 bg-white text-ink hover:bg-mint-50">Create my first ebook</Link>
       </div>
     </section>
   );

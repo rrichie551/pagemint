@@ -35,7 +35,7 @@ export default async function Dashboard() {
     <div>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="font-display text-3xl font-bold">My ebooks</h1>
+          <h1 className="display text-3xl">My ebooks</h1>
           <p className="mt-1 text-ink-soft">
             {PLANS[user.plan].name} plan · {user.credits} credits left · 1 credit writes 1 chapter
           </p>
@@ -80,11 +80,13 @@ export default async function Dashboard() {
             <CopyButton text={refLink} />
           </div>
         </div>
-        {user.plan === "free" && (
-          <div className="card bg-mint-950 p-6 text-white ring-0">
-            <h2 className="font-semibold">Remove the branding and write more</h2>
-            <p className="mt-1 text-sm text-mint-100/85">Starter gives you 60 credits a month, all 8 themes and clean PDFs for $19 a month.</p>
-            <Link href="/app/billing" className="btn btn-primary mt-4">See plans</Link>
+        {user.plan === "free" && rows.some((r) => r.status === "ready") && (
+          <div className="card flex flex-col justify-between gap-4 p-6">
+            <div>
+              <h2 className="font-semibold">Ready for the next one?</h2>
+              <p className="mt-1 text-sm text-ink-soft">Starter gives you 60 credits a month, all 8 themes and PDFs without the Pagemint line, for $19 a month. Cancel any time.</p>
+            </div>
+            <Link href="/app/billing" className="text-sm font-medium text-mint-700 hover:underline">See plans →</Link>
           </div>
         )}
       </div>

@@ -18,7 +18,7 @@ export default async function BillingPage({ searchParams }: { searchParams: Prom
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="font-display text-3xl font-bold">Plan & billing</h1>
+        <h1 className="display text-3xl">Plan & billing</h1>
         <p className="mt-1 text-ink-soft">1 credit writes 1 chapter. Outlines and downloads are free.</p>
       </div>
       {success && (
@@ -32,12 +32,12 @@ export default async function BillingPage({ searchParams }: { searchParams: Prom
       <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
         <div className="card p-5">
           <p className="text-sm text-ink-soft">Current plan</p>
-          <p className="mt-1 font-display text-2xl font-bold">{plan.name}</p>
+          <p className="mt-1 display text-2xl">{plan.name}</p>
           {user.currentPeriodEnd && user.subscriptionStatus && <p className="mt-1 text-xs text-ink-soft">Status: {user.subscriptionStatus}. Renews or ends {user.currentPeriodEnd.toLocaleDateString("en-US", { dateStyle: "medium" })}.</p>}
         </div>
         <div className="card p-5">
           <p className="text-sm text-ink-soft">Credits</p>
-          <p className="mt-1 font-display text-2xl font-bold" data-testid="billing-credits">{user.credits}</p>
+          <p className="mt-1 display text-2xl" data-testid="billing-credits">{user.credits}</p>
           <p className="mt-1 text-xs text-ink-soft">{plan.monthlyCredits ? `${plan.monthlyCredits} added each month.` : "Upgrade for monthly credits."}</p>
         </div>
         <div className="card flex flex-col justify-between gap-3 p-5">

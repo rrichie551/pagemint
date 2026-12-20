@@ -15,8 +15,8 @@ export default function Page() {
     <>
       <SiteHeader />
       <main className="container-x pt-14">
-        <p className="text-center text-sm font-semibold uppercase tracking-widest text-mint-700">Free tool</p>
-        <h1 className="mt-2 text-center font-display text-4xl font-bold sm:text-5xl">Ebook title generator</h1>
+        <p className="text-center eyebrow">Free tool</p>
+        <h1 className="mt-2 text-center display text-4xl sm:text-5xl">Ebook title generator</h1>
         <p className="mx-auto mt-3 max-w-xl text-center text-ink-soft">Ten title and subtitle ideas for your ebook, lead magnet or KDP book. No sign-up needed.</p>
         <div className="mx-auto mt-10 max-w-3xl">
           <TitleGenerator />
