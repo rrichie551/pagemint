@@ -19,6 +19,18 @@ const screens = [
   { name: "desktop-1920", use: { ...devices["Desktop Chrome"], viewport: { width: 1920, height: 1080 } } },
 ];
 
+// On a Mac (CI's macOS job), run every Apple screen size in real WebKit, the engine behind Safari on iPhone, iPad and Mac.
+const appleWebkit = process.env.PW_APPLE_WEBKIT
+  ? [
+      { name: "safari-iphone-se", use: { ...devices["iPhone SE"] } },
+      { name: "safari-iphone-15", use: { ...devices["iPhone 15"] } },
+      { name: "safari-iphone-15-pro-max", use: { ...devices["iPhone 15 Pro Max"] } },
+      { name: "safari-ipad-mini", use: { ...devices["iPad Mini"] } },
+      { name: "safari-ipad-pro-landscape", use: { ...devices["iPad Pro 11 landscape"] } },
+      { name: "safari-mac-1440", use: { ...devices["Desktop Safari"], viewport: { width: 1440, height: 900 } } },
+    ]
+  : [];
+
 const extraEngines = process.env.PW_ALL_BROWSERS
   ? [
       { name: "webkit-iphone", use: { ...devices["iPhone 13"] } },
@@ -36,7 +48,7 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: [["list"], ["html", { open: "never" }]],
   use: { baseURL: `http://127.0.0.1:${PORT}`, trace: "retain-on-failure", screenshot: "only-on-failure", launchOptions },
-  projects: [...screens, ...extraEngines],
+  projects: process.env.PW_APPLE_WEBKIT ? appleWebkit : [...screens, ...extraEngines],
   webServer: {
     command: `PORT=${PORT} sh scripts/start-test-server.sh`,
     url: `http://127.0.0.1:${PORT}/api/health`,
