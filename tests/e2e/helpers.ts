@@ -22,7 +22,9 @@ export function collectErrors(page: Page) {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(`pageerror: ${e.message}`));
   page.on("console", (m) => {
-    if (m.type() === "error" && !/favicon|Failed to load resource.*(401|402|404)/.test(m.text())) errors.push(`console: ${m.text()}`);
+    // Next.js prefetches linked pages in the background; when a test jumps to another page with page.goto, Safari
+    // reports those cancelled prefetches as "Load failed". Next falls back to a normal page load, so users never see it.
+    if (m.type() === "error" && !/favicon|Failed to load resource.*(401|402|404)|Failed to fetch RSC payload.*Load failed/.test(m.text())) errors.push(`console: ${m.text()}`);
   });
   return errors;
 }

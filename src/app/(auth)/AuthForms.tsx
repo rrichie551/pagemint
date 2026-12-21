@@ -44,7 +44,6 @@ export function SignupForm() {
       const params = new URLSearchParams();
       for (const k of ["idea", "kind", "pageSize"]) if (sp.get(k)) params.set(k, sp.get(k)!);
       router.push(`/app/new${params.size ? `?${params}` : ""}`);
-      router.refresh();
     } catch (err) {
       setError((err as Error).message);
       setBusy(false);
@@ -97,7 +96,6 @@ export function LoginForm() {
       await api("/api/auth/login", { body: { email: String(f.get("email")), password: String(f.get("password")) } });
       const plan = sp.get("plan");
       router.push(plan ? `/app/billing?plan=${encodeURIComponent(plan)}` : safeNext(sp.get("next")) ?? "/app");
-      router.refresh();
     } catch (err) {
       setError((err as Error).message);
       setBusy(false);
@@ -180,7 +178,6 @@ export function ResetForm() {
     try {
       await api("/api/auth/reset", { body: { token: sp.get("token") ?? "", password: String(f.get("password")) } });
       router.push("/app");
-      router.refresh();
     } catch (err) {
       setError((err as Error).message);
       setBusy(false);
